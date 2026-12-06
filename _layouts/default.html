@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ page.excerpt | default: site.description | strip_html | strip_newlines | truncate: 160 }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=IBM+Plex+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <span class="tagline">Thoughtworks Technology Radar を 1 日 1 blip</span>
+</header>
+<main>
+{{ content }}
+</main>
+<footer class="site-foot">
+  <p>記事は Claude が公開情報を調べて書いたもの。評価は書き手の意見ではなく、各出典の主張を並べています。</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign ringkey = page.ring | downcase | replace: "hold", "caution" %}
+<article class="post" data-slug="{{ page.url | split: '/' | last }}">
+  <p class="back"><a href="{{ '/' | relative_url }}">← 一覧へ</a></p>
+  <div class="eyebrow">
+    <span>Vol.{{ page.vol }}</span>
+    <span>{{ page.quadrant }}</span>
+    <span class="badge ring-{{ ringkey }}">{{ page.ring }}</span>
+    {% if page.status and page.status != "" %}<span>{{ page.status }}</span>{% endif %}
+  </div>
+  <h1 class="title">{{ page.title }}</h1>
+  <p class="lede">配信 {{ page.dates | join: " / " }}</p>
+  <div class="actions">
+    <button class="btn primary" id="toggleRead" type="button">読了にする</button>
+  </div>
+  <div class="article">
+    {{ content }}
+  </div>
+  <nav class="pager">
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}">← 新しい記事: {{ page.next.title }}</a>{% endif %}
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">古い記事: {{ page.previous.title }} →</a>{% endif %}
+  </nav>
+</article>
+<script>
+(function(){
+  var slug=document.querySelector('.post').dataset.slug, btn=document.getElementById('toggleRead');
+  function load(){ try{ return JSON.parse(localStorage.getItem('radar-read')||'{}'); }catch(e){ return {}; } }
+  function save(r){ try{ localStorage.setItem('radar-read',JSON.stringify(r)); }catch(e){} }
+  function paint(){ var r=load(); var on=!!r[slug]; btn.textContent=on?'未読に戻す':'読了にする'; btn.classList.toggle('primary',!on); }
+  btn.addEventListener('click',function(){ var r=load(); if(r[slug]) delete r[slug]; else r[slug]=new Date().toISOString(); save(r); paint(); });
+  paint();
+  document.querySelectorAll('.article a[href^="http"]').forEach(function(a){ a.target='_blank'; a.rel='noopener'; });
+})();
+</script>

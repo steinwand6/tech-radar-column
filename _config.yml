@@ -1,0 +1,15 @@
+title: Radar コラム
+description: Thoughtworks Technology Radar の blip を 1 日 1 本、業界でどう扱われているかの視点で解説する。
+lang: ja
+timezone: Asia/Tokyo
+future: true
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+permalink: /posts/:title/
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

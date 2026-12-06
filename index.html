@@ -1,0 +1,61 @@
+---
+layout: default
+---
+<div class="controls">
+  <div class="count" id="count">— / —</div>
+  <input class="search" id="q" type="search" placeholder="技術名で絞り込む" aria-label="技術名で絞り込む">
+  <div class="chips" id="ringChips" aria-label="リング">
+    <button class="chip ring-adopt" data-ring="Adopt" aria-pressed="false" type="button">Adopt</button>
+    <button class="chip ring-trial" data-ring="Trial" aria-pressed="false" type="button">Trial</button>
+    <button class="chip ring-assess" data-ring="Assess" aria-pressed="false" type="button">Assess</button>
+    <button class="chip ring-caution" data-ring="Caution" aria-pressed="false" type="button">Caution / Hold</button>
+  </div>
+  <div class="chips" id="quadChips" aria-label="象限">
+    <button class="chip" data-quad="Techniques" aria-pressed="false" type="button">Techniques</button>
+    <button class="chip" data-quad="Tools" aria-pressed="false" type="button">Tools</button>
+    <button class="chip" data-quad="Platforms" aria-pressed="false" type="button">Platforms</button>
+    <button class="chip" data-quad="Languages & Frameworks" aria-pressed="false" type="button">Languages &amp; Frameworks</button>
+    <button class="chip" id="unreadOnly" aria-pressed="false" type="button">未読のみ</button>
+  </div>
+</div>
+<ol class="list" id="list">
+{% for post in site.posts %}{% assign ringkey = post.ring | downcase | replace: "hold", "caution" %}{% assign ringname = post.ring | replace: "Hold", "Caution" %}
+  <li class="item" data-slug="{{ post.url | split: '/' | last }}" data-ring="{{ ringname }}" data-quad="{{ post.quadrant }}" data-tech="{{ post.title | downcase | escape }}">
+    <span class="dot" aria-hidden="true"></span>
+    <a class="t" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    <span class="m"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: '%Y-%m-%d' }}</time><span class="badge ring-{{ ringkey }}">{{ post.ring }}</span><span>{{ post.quadrant }}{% if post.dates.size > 1 %} · 再掲{% endif %}{% if post.status and post.status != "" %} · {{ post.status }}{% endif %}</span></span>
+  </li>
+{% endfor %}
+</ol>
+<p class="empty" id="empty" hidden>この条件に合う記事はありません。</p>
+<script>
+(function(){
+  var items=Array.prototype.slice.call(document.querySelectorAll('.item'));
+  var st={ring:null,quad:null,unread:false,q:''};
+  try{ var s=JSON.parse(localStorage.getItem('radar-filters')||'{}'); st.ring=s.ring||null; st.quad=s.quad||null; st.unread=!!s.unread; }catch(e){}
+  function read(){ try{ return JSON.parse(localStorage.getItem('radar-read')||'{}'); }catch(e){ return {}; } }
+  function saveF(){ try{ localStorage.setItem('radar-filters',JSON.stringify(st)); }catch(e){} }
+  function render(){
+    var r=read(), shown=0, unread=0;
+    items.forEach(function(li){
+      var isRead=!!r[li.dataset.slug]; li.classList.toggle('read',isRead); if(!isRead) unread++;
+      var ok=true;
+      if(st.ring && li.dataset.ring!==st.ring) ok=false;
+      if(st.quad && li.dataset.quad!==st.quad) ok=false;
+      if(st.unread && isRead) ok=false;
+      if(st.q && li.dataset.tech.indexOf(st.q)<0) ok=false;
+      li.hidden=!ok; if(ok) shown++;
+    });
+    document.getElementById('count').textContent='未読 '+unread+' / '+items.length+(shown!==items.length?'（表示 '+shown+'）':'');
+    document.getElementById('empty').hidden=shown>0;
+    document.querySelectorAll('#ringChips .chip').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.ring===st.ring)); });
+    document.querySelectorAll('#quadChips .chip[data-quad]').forEach(function(b){ b.setAttribute('aria-pressed',String(b.dataset.quad===st.quad)); });
+    document.getElementById('unreadOnly').setAttribute('aria-pressed',String(st.unread));
+  }
+  document.getElementById('ringChips').addEventListener('click',function(e){ var b=e.target.closest('.chip'); if(!b) return; st.ring=st.ring===b.dataset.ring?null:b.dataset.ring; saveF(); render(); });
+  document.getElementById('quadChips').addEventListener('click',function(e){ var b=e.target.closest('.chip'); if(!b) return; if(b.id==='unreadOnly') st.unread=!st.unread; else st.quad=st.quad===b.dataset.quad?null:b.dataset.quad; saveF(); render(); });
+  document.getElementById('q').addEventListener('input',function(e){ st.q=e.target.value.trim().toLowerCase(); render(); });
+  window.addEventListener('pageshow',render);
+  render();
+})();
+</script>
