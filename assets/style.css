@@ -46,7 +46,7 @@ main{max-width:760px;margin:0 auto;padding:8px 20px 48px}
 .item .t{font-weight:500;line-height:1.4;color:var(--fg);text-decoration:none}
 .item .t:hover{text-decoration:underline}
 .item.read .t{color:var(--muted);font-weight:400}
-.item .m{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:3px;flex-wrap:wrap}
+.item .m{grid-column:2;display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:3px;flex-wrap:wrap}
 .item .m time{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
 .badge{display:inline-block;padding:0 6px;border-radius:4px;font-size:11px;font-weight:500;line-height:18px;letter-spacing:.02em}
 .badge.ring-adopt{background:var(--ring-adopt-bg);color:var(--ring-adopt)}
