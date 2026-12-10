@@ -12,11 +12,12 @@ layout: default
   </div>
   <h1 class="title">{{ page.title }}</h1>
   <p class="lede">配信 {{ page.dates | join: " / " }}</p>
-  <div class="actions">
-    <button class="btn primary" id="toggleRead" type="button">読了にする</button>
-  </div>
   <div class="article">
     {{ content }}
+  </div>
+  <div class="actions">
+    <button class="btn primary" id="toggleRead" type="button">読了にする</button>
+    <a class="btn" href="{{ '/' | relative_url }}">一覧へ戻る</a>
   </div>
   <nav class="pager">
     {% if page.next %}<a href="{{ page.next.url | relative_url }}">← 新しい記事: {{ page.next.title }}</a>{% endif %}

@@ -76,7 +76,8 @@ Thoughtworks は Vol.35 でこの手法を新たに Techniques の Caution に�
 
 つまり論点は、スタックという道具の良し悪しよりも、何を解決するために使うかにあります。推進派は「レビューのボトルネックを解く仕組み」と見ています。Thoughtworks や懐疑派は「分解できていない作業を、分解したように見せる仕組み」になる危険を見ています。GitHub が GA を出した直後の号で Caution が付いたこと自体が、このすれ違いをよく表しています。
 
-*参考リンク（Stacked pull requests）*
+## 参考リンク（Stacked pull requests）
+
 - Thoughtworks Technology Radar Vol.35 — Stacked pull requests: [thoughtworks.com/radar/techniques/stacked-pull-requests](https://www.thoughtworks.com/radar/techniques/stacked-pull-requests)
 - GitHub Changelog — Stacked pull requests generally available（2026-10-06）: [github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available](https://github.blog/changelog/2026-10-06-stacked-pull-requests-generally-available)
 - InfoQ — GitHub の stacked PRs preview と Hacker News の反応: [infoq.com/news/2026/04/github-stacked-prs](https://www.infoq.com/news/2026/04/github-stacked-prs/)

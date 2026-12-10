@@ -59,8 +59,8 @@ main{max-width:760px;margin:0 auto;padding:8px 20px 48px}
 .post .back a{color:var(--muted);text-decoration:none}
 .eyebrow{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;font-family:var(--font-mono);font-size:12px;color:var(--muted)}
 .post .title{font-family:var(--font-display);font-size:32px;line-height:1.2;letter-spacing:-.015em;margin:8px 0 6px;text-wrap:balance}
-.lede{color:var(--muted);font-size:14px;margin:0 0 18px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.lede{color:var(--muted);font-size:14px;margin:0 0 28px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:36px 0 8px;padding-top:20px;border-top:1px solid var(--line)}
 .btn{padding:7px 14px;border-radius:8px;border:1px solid var(--line-strong);font-size:14px;background:var(--panel)}
 .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .article{font-size:16px;line-height:1.9;overflow-wrap:anywhere}

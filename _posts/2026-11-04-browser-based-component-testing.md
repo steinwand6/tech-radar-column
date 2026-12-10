@@ -44,7 +44,8 @@ Thoughtworks 自身もこの流れの中にいました。2024 年 10 月号で 
 
 Thoughtworks がこれを Adopt ではなく Trial に置いたのは、この揺れを反映していると読めます。評価文は「多くの場合は望ましい」と書いており、すべてのテストを移せとは言っていません。2024 年に「使うべきではない」と書いた技法を自ら見直した点は、テストのピラミッドの形が道具の進化によって変わりつつあることを示す一例として、業界でも注目されています。
 
-*参考リンク（Browser-based component testing）*
+## 参考リンク（Browser-based component testing）
+
 - Thoughtworks Technology Radar: Browser-based component testing — [thoughtworks.com/radar/techniques/browser-based-component-testing](https://www.thoughtworks.com/radar/techniques/browser-based-component-testing)
 - Vitest 4.0 リリースブログ（Browser Mode の stable 化） — [vitest.dev/blog/vitest-4](https://vitest.dev/blog/vitest-4)
 - Why I Won't Use JSDOM（Artem Zakharchenko, Epic Web Dev） — [epicweb.dev/why-i-won-t-use-jsdom](https://www.epicweb.dev/why-i-won-t-use-jsdom)
