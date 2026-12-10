@@ -10,7 +10,8 @@ dates: ["2026-11-09"]
 ---
 
 {% raw %}
-Prometheus の「その先」をどうするか
+## Prometheus の「その先」をどうするか
+
 2012 年に SoundCloud で生まれ、2016 年に CNCF の 2 番目のプロジェクトとなった Prometheus は、Kubernetes 時代のメトリクス監視の事実上の標準になりました。ただ Prometheus は、もともと 1 台のサーバーがローカルディスクに時系列データを持つ設計です。長期保存、冗長化、複数クラスタの横断クエリ、そして数百万〜数千万のアクティブ系列を抱える高カーディナリティなワークロードは、本体の守備範囲の外にあります。そこで「Prometheus の remote write の受け皿」として、Improbable 発の Thanos、Weaveworks 発の Cortex、その Cortex から Grafana Labs が 2022 年にフォークした Mimir といった選択肢が生まれました。
 
 VictoriaMetrics もこの流れから出てきた時系列データベースです。共同創業者の Aliaksandr Valialkin 氏（Go の高速 HTTP ライブラリ fasthttp の作者として知られています）は、前職で Prometheus のスケーラビリティの壁にぶつかり、ClickHouse の列指向アーキテクチャを調べて「あの設計で Prometheus 的な監視システムを作れないか」と考えたことが出発点だった、とインタビューで語られています。2018 年にウクライナで会社が立ち上がり、2019 年にオープンソース化されました（Apache 2.0）。現在は米国に本社を置き、外部資金に頼らないブートストラップ型の経営で知られています。

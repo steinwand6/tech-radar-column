@@ -10,7 +10,7 @@ dates: ["2026-11-10", "2026-11-21"]
 ---
 
 {% raw %}
-## 2026-11-10 配信（Vol.35 / Techniques / Caution）
+<p class="edition">2026-11-10 配信（Vol.35 / Techniques / Caution）</p>
 
 ## レビュー待ちで手が止まる問題
 
@@ -49,7 +49,7 @@ Thoughtworks は Vol.35 でこの手法を Caution に置きました。AI 支�
 - Jackson Gabbard「Stacked Diffs Versus Pull Requests」(2018): [jg.gg/2018/09/29/stacked-diffs-versus-pull-requests](https://jg.gg/2018/09/29/stacked-diffs-versus-pull-requests/)
 - Graphite 事例（Shopify）: [graphite.com/customer/shopify](https://graphite.com/customer/shopify)
 
-## 2026-11-21 配信（Vol.35 / Techniques / Caution）
+<p class="edition">2026-11-21 配信（Vol.35 / Techniques / Caution）</p>
 
 ## 「レビュー待ち」をなくすための積み重ね
 

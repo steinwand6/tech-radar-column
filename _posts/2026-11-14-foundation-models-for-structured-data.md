@@ -10,7 +10,7 @@ dates: ["2026-11-14"]
 ---
 
 {% raw %}
-*テキストと画像の外に取り残されたデータ*
+## テキストと画像の外に取り残されたデータ
 
 生成 AI のブームは文章と画像を中心に進んできましたが、企業の中で意思決定に使われるデータの多くは、リレーショナルデータベースの行と列、取引ログ、イベント列です。この種のデータでは、10 年近く XGBoost・LightGBM・CatBoost といった勾配ブースティング木（GBDT）が定番の座にあります。2022 年の NeurIPS 論文、Grinsztajn・Oyallon・Varoquaux の「Why do tree-based models still outperform deep learning on tabular data?」は、1 万件規模の中規模データでは木モデルが依然として最良だと示し、「表データに深層学習は効かない」という通説を裏付ける文献として広く引用されてきました。
 

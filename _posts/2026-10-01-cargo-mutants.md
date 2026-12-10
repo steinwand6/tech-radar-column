@@ -10,7 +10,8 @@ dates: ["2026-10-01"]
 ---
 
 {% raw %}
-**「カバレッジ 90%」は何を保証しているのか**
+## 「カバレッジ 90%」は何を保証しているのか
+
 テストがコードの行を実行したことと、その行の振る舞いを確かめたことは別の話です。戻り値を一切検証しないテストでも、行カバレッジは 100% になり得ます。この隙間を埋めるために古くから研究されてきたのがミューテーションテストで、1971 年の Richard Lipton の提案と、1978 年の DeMillo・Lipton・Sayward の論文「Hints on Test Data Selection」が起点とされています。考え方は単純で、コードに小さなバグ（ミュータント）をわざと入れ、テストが落ちるかどうかを見ます。落ちれば「殺した」、通ってしまえば「見逃した」で、見逃されたミュータントがそのままテストの穴を指し示します。
 
 Java の PIT（Pitest）や、JavaScript・C#・Scala 向けの Stryker が知られていますが、Rust では長く決定版がありませんでした。先行した mutagen（llogiq 作）は、対象関数に `#[cfg_attr(test, mutate)]` 属性を付け、nightly コンパイラで手続きマクロを動かす方式で、ソースに手を入れる必要がありました。cargo-mutants は distcc や Bazaar で知られる Martin Pool が余暇プロジェクトとして開発しているツールで、`cargo install --locked cargo-mutants` の後に `cargo mutants` を打つだけで動き、ソースツリーを一切変更しない点を設計目標に掲げています。Nicolas Fränkel は 2025 年 3 月のブログで「mutagen は 3 年間メンテされておらず、cargo-mutants は活発に開発されている」と比較しており、後述の rust-bitcoin も mutagen から cargo-mutants へ乗り換えています。

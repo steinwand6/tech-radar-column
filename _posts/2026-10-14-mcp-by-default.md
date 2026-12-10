@@ -10,7 +10,7 @@ dates: ["2026-09-30", "2026-10-14"]
 ---
 
 {% raw %}
-## 2026-09-30 配信（Vol.34 / Techniques / Caution）
+<p class="edition">2026-09-30 配信（Vol.34 / Techniques / Caution）</p>
 
 ## 「とりあえず MCP」への異議
 
@@ -56,7 +56,7 @@ Thoughtworks の結論は、MCP の利点（構造化されたツール契約、
 - Checkly「CLIs are more token-efficient than MCP. Or are they?」 — [checklyhq.com/blog/mcp-vs-cli-token-efficiency](https://www.checklyhq.com/blog/mcp-vs-cli-token-efficiency/)
 - Invariant Labs: GitHub MCP の脆弱性 — [invariantlabs.ai/blog/mcp-github-vulnerability](https://invariantlabs.ai/blog/mcp-github-vulnerability)
 
-## 2026-10-14 配信（Vol.34 / Techniques / Caution）
+<p class="edition">2026-10-14 配信（Vol.34 / Techniques / Caution）</p>
 
 AI エージェントに社内システムや SaaS を触らせるとき、つなぎ方は長らくチームごとにばらばらでした。プロンプトに API 仕様を貼る、関数呼び出し用の JSON スキーマを手書きする、といった具合で、M 個のエージェントと N 個のサービスをつなぐには M×N 通りの接続を作る必要がありました。この問題に対して Anthropic が 2024 年 11 月に公開したのが Model Context Protocol（MCP）です。JSON-RPC の上でツールの一覧・スキーマ・呼び出しを標準化し、サーバーを一度書けば Claude、ChatGPT、Cursor、Gemini、Microsoft Copilot、VS Code など対応クライアントすべてから使える、という M+N の構図を約束しました。
 

@@ -10,7 +10,7 @@ dates: ["2026-10-25", "2026-11-18"]
 ---
 
 {% raw %}
-## 2026-10-25 配信（Vol.34 / Techniques / Trial）
+<p class="edition">2026-10-25 配信（Vol.34 / Techniques / Trial）</p>
 
 テストスイートがどれだけ信頼できるかを、どう測ればよいのでしょうか。いちばん普及した答えはコードカバレッジですが、カバレッジが示すのは「その行が実行されたか」だけです。アサーションを一つも書かないテストでも、行は実行されるのでカバレッジは上がります。ミューテーションテストは、この穴を埋めるために出てきた手法です。本番コードにわざと小さなバグ（ミュータント）を入れ、テストが失敗するかを確かめます。`>` を `>=` に、`+` を `-` に、`true` を `false` に変え、条件分岐を消し、戻り値を定数に置き換える。テストが失敗すればそのミュータントは「殺された」、全部通ってしまえば「生き残った」とされ、生き残りはテストが振る舞いを検証できていない場所を指します。「テストをテストする」手法と呼ばれるのはこのためです。
 
@@ -54,7 +54,7 @@ Facebook（現 Meta）でも 2021 年に Moritz Beller らが研究を発表し�
 - eferro「Mutation Testing: When "Good Enough" Tests Weren't」— [eferro.substack.com](https://eferro.substack.com/p/mutation-testing-when-good-enough)
 - Awesome Testing「Mutation Testing for Agent-Written Code」(2026) — [awesome-testing.com](https://www.awesome-testing.com/2026/08/mutation-testing-for-agent-written-code)
 
-## 2026-11-18 配信（Vol.35 / Techniques / Adopt）
+<p class="edition">2026-11-18 配信（Vol.35 / Techniques / Adopt）</p>
 
 ## 「テストは通っている。カバレッジも 90% を超えている。でも、そのテストは本当にバグを見つけられるのか」
 

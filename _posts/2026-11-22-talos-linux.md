@@ -10,7 +10,7 @@ dates: ["2026-11-06", "2026-11-22"]
 ---
 
 {% raw %}
-## 2026-11-06 配信（Vol.35 / Platforms / Trial）
+<p class="edition">2026-11-06 配信（Vol.35 / Platforms / Trial）</p>
 
 ## 「Kubernetes ノードに汎用 OS は要るのか」という問いから
 
@@ -65,7 +65,7 @@ Thoughtworks が今回 Trial に置いた理由は、自社チームが大規模
 - Sidero Labs「How Nokia runs one of the world's largest private clouds on Talos Linux」: [siderolabs.com](https://www.siderolabs.com/case-studies/how-nokia-runs-one-of-the-worlds-largest-private-clouds-on-talos-linux)
 - Container-Optimized Linux Distributions Compared（Flatcar / Bottlerocket / Talos / Fedora CoreOS）: [dev.to](https://dev.to/matheus_releaserun/container-optimized-linux-distributions-compared-flatcar-bottlerocket-talos-and-fedora-coreos-4fj2)
 
-## 2026-11-22 配信（Vol.35 / Platforms / Trial）
+<p class="edition">2026-11-22 配信（Vol.35 / Platforms / Trial）</p>
 
 ## 「OS の面倒を見たくない」から生まれた OS
 

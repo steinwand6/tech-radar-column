@@ -10,7 +10,7 @@ dates: ["2026-10-03", "2026-11-02"]
 ---
 
 {% raw %}
-## 2026-10-03 配信（Vol.34 / Techniques / Assess）
+<p class="edition">2026-10-03 配信（Vol.34 / Techniques / Assess）</p>
 
 コーディングエージェントに長い作業を任せると、会話が積み上がるほど精度が落ちていきます。最初の指示は要約で薄まり、途中の試行錯誤やエラーログがコンテキストを埋め、終盤のエージェントは当初のゴールを見失いがちです。これに対する答えとして多くのツールは、役割を分けた複数エージェントのオーケストレーションへ進みました。Ralph loop は逆の方向を選んだ手法です。エージェントは 1 体だけで、毎回まっさらな状態から起動し、同じプロンプトを何度でも食べさせます。
 
@@ -56,7 +56,7 @@ Thoughtworks は Ralph loop を Assess に置きました。同じ Vol.34 で「
 - AI Hero「Why the Anthropic Ralph plugin sucks」 — [aihero.dev/why-the-anthropic-ralph-plugin-sucks](https://www.aihero.dev/why-the-anthropic-ralph-plugin-sucks)
 - codecentric「The Ralph Wiggum Loop: autonomous code generation with a fresh context」 — [codecentric.de/en/knowledge-hub/blog/the-ralph-wiggum-loop-autonomous-code-generation-with-a-fresh-context](https://www.codecentric.de/en/knowledge-hub/blog/the-ralph-wiggum-loop-autonomous-code-generation-with-a-fresh-context)
 
-## 2026-11-02 配信（Vol.34 / Techniques / Assess）
+<p class="edition">2026-11-02 配信（Vol.34 / Techniques / Assess）</p>
 
 ## 「賢く指揮する」より「同じ指示を何度も渡す」
 
